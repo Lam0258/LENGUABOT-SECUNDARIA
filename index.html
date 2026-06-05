@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+<meta charset='UTF-8'>
+<title>Lengua-Bot PRO+</title>
+<style>
+body { font-family: Arial; background:#ece5dd; margin:0; }
+.header { background:#075E54; color:white; padding:15px; font-size:18px; display:flex; justify-content:space-between; }
+.chatbox { padding:10px; height:65vh; overflow-y:auto; }
+.msg { max-width:70%; padding:10px; margin:5px; border-radius:10px; }
+.bot { background:white; }
+.user { background:#dcf8c6; margin-left:auto; text-align:right; }
+.input-area { position:fixed; bottom:0; width:100%; background:white; display:flex; }
+input { flex:1; padding:10px; border:none; }
+button { padding:10px; border:none; margin:2px; }
+.send { background:#25D366; color:white; }
+.btn { background:#128C7E; color:white; }
+</style>
+</head>
+<body>
+
+<div class='header'>
+<span>💬 Lengua-Bot PRO+</span>
+<span id='nivel'>Nivel 1 | XP: 0</span>
+</div>
+
+<div class='chatbox' id='chatbox'>
+<div class='msg bot'>👋 ¡Hola! Soy Lengua-Bot PRO+. Elige una opción:</div>
+</div>
+
+<div style='padding:5px;'>
+<button class='btn' onclick="quick('explicar')">📚 Explicar</button>
+<button class='btn' onclick="quick('ejercicio')">✍️ Practicar</button>
+<button class='btn' onclick="quick('test')">📝 Test</button>
+</div>
+
+<div class='input-area'>
+<input id='input' placeholder='Escribe un mensaje...'>
+<button class='send' onclick='responder()'>Enviar</button>
+</div>
+
+<script>
+let xp = 0;
+let nivel = 1;
+
+function actualizarNivel(){
+ if(xp >= 10){nivel=2;}
+ if(xp >= 20){nivel=3;}
+ document.getElementById('nivel').innerText = 'Nivel ' + nivel + ' | XP: ' + xp;
+}
+
+function addMessage(text, type){
+ let div = document.createElement('div');
+ div.className = 'msg ' + type;
+ div.innerText = text;
+ document.getElementById('chatbox').appendChild(div);
+ document.getElementById('chatbox').scrollTop = 9999;
+}
+
+function responder(){
+ let input = document.getElementById('input').value;
+ if(input.trim()==='') return;
+ procesar(input);
+ document.getElementById('input').value='';
+}
+
+function quick(type){ procesar(type); }
+
+function procesar(input){
+ addMessage(input, 'user');
+ let text = input.toLowerCase();
+ let respuesta='';
+
+ if(text.includes('hola')){
+  respuesta='👋 ¡Hola! Usa los botones para empezar 😊';
+ }
+ else if(text.includes('explicar') || text.includes('complemento')){
+  respuesta='📚 El complemento directo responde a ¿qué? Ej: Come pan';
+  xp+=2;
+ }
+ else if(text.includes('ejercicio') || text.includes('practicar')){
+  respuesta='🎯 Identifica el CD: "María compra pan"';
+ }
+ else if(text.includes('pan')){
+  respuesta='✅ ¡Correcto! (+2 XP)';
+  xp+=2;
+ }
+ else if(text.includes('test')){
+  respuesta='📝 ¿Qué es el CD? a) Sujeto b) Objeto directo c) Verbo';
+ }
+ else if(text.includes('b')){
+  respuesta='✅ Correcto (+3 XP)';
+  xp+=3;
+ }
+ else{
+  respuesta='🤔 Intenta con los botones o escribe otra cosa';
+ }
+
+ actualizarNivel();
+ setTimeout(()=>addMessage(respuesta,'bot'),500);
+}
+</script>
+
+</body>
+</html>
